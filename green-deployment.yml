@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-app-green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-app
+      version: green
+  template:
+    metadata:
+      labels:
+        app: java-app
+        version: green
+    spec:
+      containers:
+        - name: java-app
+          image: nginx
+          command: ["/bin/sh"]
+          args:
+            - -c
+            - echo "THIS IS GREEN VERSION" > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'
+          ports:
+            - containerPort: 80
